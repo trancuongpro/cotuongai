@@ -1,0 +1,122 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100dvh;
+    width: 100vw;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-nums {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Active turn blinking name animation */
+@keyframes turnBlink {
+  0%, 100% {
+    opacity: 1;
+    text-shadow: 0 0 12px rgba(217, 119, 6, 0.75);
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.36;
+    text-shadow: none;
+    transform: scale(0.985);
+  }
+}
+
+.animate-turn-blink {
+  animation: turnBlink 1.1s ease-in-out infinite;
+}
+
+/* Rotating light ring around the selected chess piece */
+@keyframes spinRing {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-ring {
+  animation: spinRing 1.35s linear infinite;
+}
+
+/* Gentle multi-color neon pulse for "Trần Cường DEV" */
+@keyframes neonPulse {
+  0%, 100% {
+    color: #38bdf8;
+    text-shadow: 0 0 6px rgba(56, 189, 248, 0.85), 0 0 14px rgba(56, 189, 248, 0.55);
+    opacity: 1;
+  }
+  25% {
+    color: #f472b6;
+    text-shadow: 0 0 6px rgba(244, 114, 182, 0.85), 0 0 14px rgba(244, 114, 182, 0.55);
+    opacity: 0.82;
+  }
+  50% {
+    color: #34d399;
+    text-shadow: 0 0 6px rgba(52, 211, 153, 0.85), 0 0 14px rgba(52, 211, 153, 0.55);
+    opacity: 1;
+  }
+  75% {
+    color: #fbbf24;
+    text-shadow: 0 0 6px rgba(251, 191, 36, 0.85), 0 0 14px rgba(251, 191, 36, 0.55);
+    opacity: 0.85;
+  }
+}
+
+.animate-neon-dev {
+  animation: neonPulse 3.6s ease-in-out infinite;
+}
+
+@keyframes checkDangerPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.9), 0 0 18px rgba(239, 68, 68, 0.75);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(239, 68, 68, 0.35), 0 0 28px rgba(239, 68, 68, 0.95);
+  }
+}
+
+.animate-check-pulse {
+  animation: checkDangerPulse 1s ease-in-out infinite;
+}
+
+.thin-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(180, 120, 45, 0.35);
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-turn-blink,
+  .animate-spin-ring,
+  .animate-neon-dev {
+    animation: none;
+  }
+}

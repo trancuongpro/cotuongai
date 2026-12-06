@@ -1,0 +1,6 @@
+{
+  "name": "Huyền Cơ Cờ Tướng — Cổ Trang Trận Chiến",
+  "description": "Game Cờ Tướng cổ trang kiếm hiệp chuẩn luật Việt Nam và quốc tế với bàn cờ đá địa hình 3D, quân cờ người sống động, hiệu ứng giao tranh 5 giây, âm nhạc tì bà sáo trúc và BOT AI thông minh.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
